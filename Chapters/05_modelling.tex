@@ -33,7 +33,7 @@ Two features of Equation~\eqref{eq:gk} affect the test programme and the use of 
     \item \textbf{Activation energy.} Above about $-15\,^\circ$C the activation energies of all mechanisms rise sharply. The test at $-10\,^\circ$C lies above this threshold and the others below, so $Q$ is fitted between $-30$ and $-20\,^\circ$C and the $-10\,^\circ$C test is treated separately.
     \item \textbf{Change of mechanism with stress.} At 2\,MPa and $-20\,^\circ$C, with grains of about 250\,$\mu$m, dislocation creep ($n\approx4$) dominates. At the stresses of a lunar foundation (0.1--0.2\,MPa) grain boundary sliding ($n\approx1.8$) takes over. Extrapolating the laboratory data to 0.2\,MPa with $n = 4$ would underestimate the creep rate by a factor of about 4--8 for these grain sizes. The composite law predicts that the apparent stress exponent measured in the stress-step test increases with stress between 0.5 and 3.4\,MPa, from about 2 to 4. The exponent measured in F216 is higher than both (Section~\ref{subsec:cal_stress}).
 \end{itemize}
-% TODO: verify the Goldsby-Kohlstedt parameters against the original paper; confirm the sieve range of the ice (nominal size 250 um).
+The parameters used are those of Goldsby and Kohlstedt for the cold range~\cite{goldsby2001}: for dislocation creep $A = 4.0\times10^{5}$\,MPa$^{-4}$\,s$^{-1}$, $n = 4$ and $Q = 60$\,kJ/mol below 258\,K; for grain boundary sliding $A = 3.9\times10^{-3}$\,MPa$^{-1.8}$\,m$^{1.4}$\,s$^{-1}$, $n = 1.8$, $p = 1.4$ and $Q = 49$\,kJ/mol below 255\,K. With $d = 250\,\mu$m (the ice fraction between the 250 and 500\,$\mu$m sieves), at 2\,MPa and $-20\,^\circ$C they give an axial strain rate of $2.8\times10^{-6}$\,s$^{-1}$ for dense ice, 96\% of it from dislocation creep.
 
 \subsection{Concurrent deformation mechanisms}
 \label{subsec:mechanisms}
@@ -106,8 +106,7 @@ The axial strain rate depends on the density through $b^{(n+1)/2}$, that is, thr
 \end{equation}
 The log-linear creep observed in the tests is therefore what a porous law predicts, and $C_\alpha$ measures how strongly the rate depends on the void ratio.
 
-\paragraph{Comparison with firn.} Table~\ref{tab:firn_comparison} compares the tests at $-20\,^\circ$C and 2\,MPa with Equation~\eqref{eq:porous_oed} for pure firn at the same void ratio, using Equation~\eqref{eq:ab_gm}. The fluidity is that of Glen's law with $n = 3$, multiplied by the ratio of about 14 between the laws of Goldsby and Kohlstedt and of Glen at 2\,MPa.
-% TODO: verify the value of Glen's A at -20 C (1.2e-25 Pa^-3 s^-1 used here) and the factor 14.
+\paragraph{Comparison with firn.} Table~\ref{tab:firn_comparison} compares the tests at $-20\,^\circ$C and 2\,MPa with Equation~\eqref{eq:porous_oed} for pure firn at the same void ratio, using Equation~\eqref{eq:ab_gm}. The fluidity is that of Glen's law with $n = 3$ and $A = 1.2\times10^{-25}$\,Pa$^{-3}$\,s$^{-1}$ at $-20\,^\circ$C (from the cold-ice value of Cuffey and Paterson with $Q = 60$\,kJ/mol~\cite{cuffey2010}), multiplied by the ratio between the laws of Goldsby and Kohlstedt and of Glen at 2\,MPa. With Glen's law in its tensorial form, the axial strain rate in uniaxial compression is $\tfrac{2}{9}A\sigma^3 = 2.1\times10^{-7}$\,s$^{-1}$, and the ratio is about 13 for $d = 250\,\mu$m; a factor of 14 is used.
 
 \begin{table}[H]
 \centering
@@ -249,7 +248,7 @@ Isotache, mineral soils & $C_c/C_\alpha\approx10$--40 & -- & $C_\alpha/C_c = 0.0
 \section{Elastic--viscoplastic model}
 \label{sec:implementation}
 
-The isotache law of Section~\ref{sec:calibration} was turned into an elastic--viscoplastic model in three steps of increasing generality: a one-dimensional model, integrated along the measured load and temperature histories and calibrated on all the tests (Section~\ref{subsec:evp1d}); its extension to a general stress state as a Drucker--Prager/cap model with Perzyna-type viscoplasticity (Section~\ref{subsec:evp3d}); and a finite element model of the sample in the vessel (Section~\ref{subsec:fe_sample}). The three were written in MATLAB. The commercial code Abaqus was also used, with its built-in cap creep model, to check what a standard tool can and cannot reproduce (Section~\ref{subsec:abaqus}). The MATLAB scripts and the Abaqus input files are kept with the data of the tests.
+The isotache law of Section~\ref{sec:calibration} was turned into an elastic--viscoplastic model in three steps of increasing generality: a one-dimensional model, integrated along the measured load and temperature histories and calibrated on all the tests (Section~\ref{subsec:evp1d}); its extension to a general stress state as a Drucker--Prager/cap model with Perzyna-type viscoplasticity (Section~\ref{subsec:evp3d}); and a finite element model of the sample in the vessel (Section~\ref{subsec:fe_sample}). The three were written in MATLAB. The commercial code Abaqus was also used, with its built-in cap creep model, to check what a standard tool can and cannot reproduce (Section~\ref{subsec:abaqus}). The MATLAB scripts and the Abaqus input files are listed in Appendix~\ref{app:code}.
 
 \subsection{Viscoplastic framework}
 \label{subsec:evp_framework}

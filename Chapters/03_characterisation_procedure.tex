@@ -62,8 +62,7 @@ The axial stress applied by the piston to the top of the sample is
     \sigma_a = p - \sigma_{\mathrm{seal}},
     \label{eq:sigma_a}
 \end{equation}
-where $\sigma_{\mathrm{seal}}$ is the friction that acts against the motion of the piston. During a compaction test the piston never stops, since the sample keeps creeping, so the relevant value is the sliding friction at the very low velocities of the creep stage (about 1\,$\mu$m/s after 15\,min and 0.1\,$\mu$m/s after 2\,h in F204). It has not been measured directly at these velocities.
-% TODO: run the empty-vessel test at 2-3 flow rates spanning 0.1-100 um/s and over the full stroke used in the tests, as in the firn calibration.
+where $\sigma_{\mathrm{seal}}$ is the friction that acts against the motion of the piston. During a compaction test the piston never stops, since the sample keeps creeping, so the relevant value is the sliding friction at the very low velocities of the creep stage (about 1\,$\mu$m/s after 15\,min and 0.1\,$\mu$m/s after 2\,h in F204). It has not been measured directly at these velocities: an empty-vessel test at several flow rates over the stroke used in the tests, as in the firn calibration, was not carried out and is left to future work.
 In the firn compaction experiments, empty-vessel tests at velocities from about 0.1 to 100\,$\mu$m/s gave a seal friction that depended on the piston displacement but little on velocity, except at the slowest velocity for displacements above about 12\,mm~\cite{firn_inprep}.
 
 In this thesis $\sigma_{\mathrm{seal}}$ is taken, for each test, as the plateau of pressure measured during the step load, and the range 210--420\,kPa found above is used to estimate its uncertainty (Section~\ref{sec:uncertainty}). Two consequences follow.
@@ -94,8 +93,7 @@ In total, about 1.0\,cm$^3$ of oil is stored at 2\,MPa and 1.45\,cm$^3$ at 3\,MP
     \label{fig:compliance}
 \end{figure}
 
-The unloading method assumes that the sample does not expand during unloading. Any elastic rebound of the sample pushes the piston up and returns additional oil, so the measured $S(p)$ is an upper bound of the circuit compliance. A direct measurement, independent of the sample, can be obtained by pressurising the line against the closed valve before each test, which is already part of the loading procedure (Section~\ref{sec:procedure}). This measures the compliance of the line and controller, but not that of the oil chamber in the vessel.
-% TODO: record volume and pressure during the closed-valve pressurisation in every test, and compare with the unloading curve.
+The unloading method assumes that the sample does not expand during unloading. Any elastic rebound of the sample pushes the piston up and returns additional oil, so the measured $S(p)$ is an upper bound of the circuit compliance. A direct measurement, independent of the sample, can be obtained by pressurising the line against the closed valve before each test, which is already part of the loading procedure (Section~\ref{sec:procedure}). This measures the compliance of the line and controller, but not that of the oil chamber in the vessel. It was not recorded systematically in the tests of this thesis, so the compliance used in the data reduction is the upper bound from the unloading curves.
 
 % ---------------------------------------------------------------------------
 \section{Displacement measurement and its limits}
@@ -117,8 +115,7 @@ At the start of F204 (Figure~\ref{fig:start}b), during the fast run of the pisto
 
 \subsection{Range of the LVDT}
 
-The LVDT is calibrated for negative readings only, and the readings close to zero are unreliable. At the other end, its reading stopped following the piston at about $-19.6$\,mm in F204, after 10\,mm of travel from the starting position of $-9.55$\,mm (Figure~\ref{fig:start}b). In F203 the reading also stayed almost constant, at about $-17.7$ to $-18.3$\,mm, while the oil volume and the measured final height showed several millimetres of further compaction. The usable interval of the LVDT is therefore from about $-6$ to about $-17$\,mm, that is, about 11\,mm.
-% TODO: check the LVDT range with a caliper or gauge blocks over the whole stroke and give the calibrated interval.
+The LVDT is calibrated for negative readings only, and the readings close to zero are unreliable. At the other end, its reading stopped following the piston at about $-19.6$\,mm in F204, after 10\,mm of travel from the starting position of $-9.55$\,mm (Figure~\ref{fig:start}b). In F203 the reading also stayed almost constant, at about $-17.7$ to $-18.3$\,mm, while the oil volume and the measured final height showed several millimetres of further compaction. The usable interval of the LVDT is therefore from about $-6$ to about $-17$\,mm, that is, about 11\,mm. This interval is inferred from the tests; the LVDT was not calibrated against gauge blocks over its whole stroke.
 
 The total compaction of a loose sample (about 20\,mm in F203 and F204) exceeds this interval, and most of it takes place in the first minute of the test. With the procedure used in these tests, in which the LVDT is set before loading, the LVDT runs out of range during the step load and cannot measure the creep stage, which is the part of the test where its resolution is most needed. Two remedies are possible:
 \begin{enumerate}
@@ -137,8 +134,7 @@ The tests on LHS-1 (F208--F210) showed a further problem. Comparing the total pi
 \end{itemize}
 The later tests confirmed the problem and showed that the error can have either sign: in F213 the LVDT read 16.15\,mm against 14.5\,mm measured (ratio 0.90), and in F214 20.0\,mm against 20.45\,mm (ratio 1.02). In F211 the reading started positive, outside the calibrated range, and became usable only during the hold. In F213 the scale obtained from the caliper also places the start of loading at a void ratio of 0.79, against 0.80 from the geometry, which supports the anchoring.
 
-The ratio is not constant from test to test, so it is not a calibration factor; the most likely cause is slip or sticking of the LVDT core in its mounting. The LVDT is therefore used only for the shape of the curve during the creep stage, scaled so that the total travel matches the caliper measurement, as done with the factor $\lambda$ for the oil volume (Section~\ref{sec:data_reduction}). Where the LVDT stops, the oil volume is used. The piston protrusion is now measured before and after every test.
-% TODO: calibrate the LVDT over its whole stroke against gauge blocks and check the mounting of the core.
+The ratio is not constant from test to test, so it is not a calibration factor; the most likely cause is slip or sticking of the LVDT core in its mounting. The LVDT is therefore used only for the shape of the curve during the creep stage, scaled so that the total travel matches the caliper measurement, as done with the factor $\lambda$ for the oil volume (Section~\ref{sec:data_reduction}). Where the LVDT stops, the oil volume is used. The piston protrusion is now measured before and after every test. A calibration of the LVDT over its whole stroke and a check of the mounting of the core are left to future work.
 
 % ---------------------------------------------------------------------------
 \section{Leakage and thermal drift}
@@ -158,8 +154,7 @@ During a long test, the oil volume can change for two reasons unrelated to the m
 
 \paragraph{Leak.} During the reload hold at 2000\,kPa (Figure~\ref{fig:drift_leak}b) the controller delivered oil at a nearly constant rate of $1.32\times10^{-3}$\,cm$^3$/min. A constant rate over 7.6\,h is not what is expected from creep of the sample, which decelerates in time (log-linear compaction, Section~\ref{sec:firn}). It is therefore attributed to a leak, either through the piston seals or at a fitting of the line. Over the 16.6\,h of the main creep stage of F204, a leak of this size amounts to 1.3\,cm$^3$, or 2.6\,mm of apparent travel, which is about a third of the measured creep compaction. In the data reduction the leak is subtracted at a constant rate (Section~\ref{sec:data_reduction}).
 
-Whether the leak is in the line or in the vessel can be established with a simple test: the line is pressurised to 2\,MPa against the closed valve for 2--3\,h. If the volume stays constant, the leak is in the vessel (seals); if oil is still delivered, it is in the line or the controller.
-% TODO: run the leak test, find and fix the leak; report the result here.
+Whether the leak is in the line or in the vessel can be established with a simple test: the line is pressurised to 2\,MPa against the closed valve for 2--3\,h. If the volume stays constant, the leak is in the vessel (seals); if oil is still delivered, it is in the line or the controller. This test was not carried out, so the leak was not located; it is estimated in each test as described below and subtracted in the data reduction.
 
 In the tests on LHS-1 the leak estimated from the comparison of oil volume and LVDT was between 0.2 and $0.7\times10^{-3}$\,cm$^3$/min at $-20\,^\circ$C. In F214, also at $-20\,^\circ$C, it was much larger in the first hours, about $10^{-2}$\,cm$^3$/min over the first 100\,min, and decreased to $0.7\times10^{-3}$\,cm$^3$/min after a day, which suggests that the seals can take several hours to tighten after the vessel is cooled. The daily oscillation described above was also visible in all tests as a dip of 0.1--0.3\,cm$^3$ in the oil volume at about 14:30 local time, without any movement of the LVDT.
 A leak test of this kind, and a hold of a rigid dummy sample (a steel cylinder) at constant pressure, should be carried out periodically, so that the drift correction is based on a direct measurement rather than on the late stages of a compaction test.
@@ -171,8 +166,7 @@ A leak test of this kind, and a hold of a rigid dummy sample (a steel cylinder) 
 
 The temperature of the vessel is set by a circulating cooling unit, and the temperature is not recorded by the data logger. In two tests the unit lost control during the hold: in F213 the coolant ran out. The event was found in the data as a departure from the log-linear trend of the creep stage. In F213, up to 32.5\,h after loading the LVDT reading followed a straight line in $\log t$ to within 0.01\,mm; from that time the rate of compaction stopped decreasing and remained about twice the value expected from the trend for 26\,h, adding 0.13\,mm of compaction, before returning to the trend. With an activation energy of about 60\,kJ/mol this corresponds to a warming of 6--7\,K. F214 showed the same signature from about 12\,h after loading until the end of the test. Only the parts of these tests before the events are used.
 
-To avoid this in later tests, the coolant level is checked before each test and during long tests, and a thermocouple on the vessel is recorded on a free channel of the logger where possible.
-% TODO: add the temperature record once available.
+To avoid this in later tests, the coolant level was checked before each test and during long tests. The temperature probe of the vessel was disconnected throughout the experimental campaign, so no temperature record is available for any test; recording a thermocouple on a free channel of the logger is recommended for future tests (Chapter~\ref{ch:conclusions}).
 
 % ---------------------------------------------------------------------------
 \section{Sample--wall friction}
@@ -199,8 +193,7 @@ An order of magnitude can be obtained with plausible values. For granular materi
 \end{itemize}
 The effect is therefore potentially larger than that of the seal friction, it acts in one direction only (it always reduces the stress), and it decreases as the sample becomes shorter during compaction. It also makes the stress non-uniform along the sample, so that the upper part densifies faster than the lower part.
 
-Three measures limit this source of error. First, the wall is greased before every test. Second, the samples should be as short as practical: the firn experiments on the same vessel used samples about 45\,mm high ($H/D\approx1.8$), and for the mixtures of this thesis a height of 30--40\,mm ($H/D\approx1.2$--1.6) would halve $\beta$ with respect to the first tests. Third, the stresses are reported as $\sigma_a$ (the stress at the top of the sample), with the wall friction treated as a systematic error in the uncertainty budget.
-% TODO: if possible, measure the density profile of a compacted sample (slices) to quantify the stress gradient.
+Three measures limit this source of error. First, the wall is greased before every test. Second, the samples should be as short as practical: the firn experiments on the same vessel used samples about 45\,mm high ($H/D\approx1.8$), and for the mixtures of this thesis a height of 30--40\,mm ($H/D\approx1.2$--1.6) would halve $\beta$ with respect to the first tests. Third, the stresses are reported as $\sigma_a$ (the stress at the top of the sample), with the wall friction treated as a systematic error in the uncertainty budget. The density profile of a compacted sample, which would quantify the stress gradient, was not measured; its effect on the calibration is estimated numerically in Section~\ref{subsec:fe_sample}.
 
 % ---------------------------------------------------------------------------
 \section{Test procedure}
