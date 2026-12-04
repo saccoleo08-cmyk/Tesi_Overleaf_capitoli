@@ -32,12 +32,279 @@ This thesis set out to measure and model the time-dependent compaction of granul
     \item The built-in consolidation creep of Abaqus is bounded by the hardening of the cap (maximum creep strain of about 0.075 here) and cannot follow the steps of stress or temperature, except by treating each stage as a new analysis started at the equivalent age of the isotache law.
 \end{itemize}
 
-\section{Implications for lunar construction}
+\section{Implications for lunar construction: a design proposal}
+\label{sec:design_proposal}
+
+The results of this thesis can be turned into a first proposal for the
+foundations of a structure on icy lunar regolith. The proposal combines three
+pieces of information: what the literature says about the dry regolith and about
+the strength of icy regolith, the creep law calibrated in Chapter~\ref{ch:modelling}, and the
+thermal environment of the polar sites described in Section~\ref{subsec:thermal}. It is a
+design concept with order-of-magnitude numbers, not a design: the values below
+extrapolate the tests in stress, temperature and time, as discussed in
+Section~\ref{sec:model_limits}, and each extrapolation is stated where it is used.
+
+\subsection{Design scenario}
+
+The reference case is a surface habitat or processing plant near the lunar
+south pole, on a site where ice-bearing regolith lies below a dry surface layer.
+Three features of the site control the design.
+
+\paragraph{Ground profile.}
+The upper metres of dry regolith are well described by the Apollo and Luna
+data: the bulk density rises from about 1.3~g/cm$^3$ at the surface to about
+1.8~g/cm$^3$ at 1~m, the friction angle increases towards 50--55$^\circ$ and the
+cohesion exceeds a few kPa below 0.5~m \cite{connolly2023, carrier1991}. Below
+it, the icy regolith may contain from a few to a few tens of per cent of ice by
+mass, with a morphology that is not known (Section~\ref{subsec:morphology}).
+
+\paragraph{Temperature.}
+Away from any structure the icy ground is at 40--110~K (Section~\ref{subsec:thermal}), more
+than 140~K colder than the tests. A heated structure is the only source of heat
+that can bring it towards the temperatures at which it creeps.
+
+\paragraph{Loads.}
+Lunar gravity makes all stresses small. The geostatic stress grows by only
+about 2.9~kPa per metre of regolith (for 1.8~g/cm$^3$), and 2--3~m of regolith
+placed over a habitat as radiation shielding load the ground by 5--9~kPa
+(for 1.5--1.9~g/cm$^3$). Concentrated loads are higher: a 50~t lander on a single
+1~m footpad, the load case used for landing pads by Mount et al.~\cite{mount2026}, gives
+about 105~kPa statically and 136~kPa with their impact factor of 1.3. The
+foundations of a habitat on legs or pads are therefore expected to apply
+0.1--0.2~MPa, an order of magnitude below the stresses tested.
+
+\subsection{Expected behaviour of the ground}
+
+\paragraph{Strength does not govern.}
+For a 1~m footing on dense dry regolith, Connolly and Carrier~\cite{connolly2023} give an ultimate
+bearing capacity of the order of 6~MPa, thirty to sixty times the foundation
+stresses above. Ice increases the strength further: at cryogenic temperatures
+icy regolith behaves like a soft but ductile rock \cite{liu2024}, and even
+granular ice raises the cone resistance of LHS-1 at 93~K, while ice cementing
+the grains raises it by one to two orders of magnitude \cite{ricardo2026}.
+A conventional bearing-capacity check is still needed, but it is not expected
+to control the design.
+
+\paragraph{Settlement governs, and it depends on temperature.}
+The tests show that with 10\% of ice by mass or more the mixture compacts under
+constant load for as long as the load acts, with $C_\alpha \approx 0.04$--$0.06$
+at $-20\,^\circ$C, about thirty times that of the dry regolith (Table~\ref{tab:isotache_params}).
+Under oedometric conditions, a layer of thickness $H$ and initial void ratio
+$e_0$ settles by creep
+\begin{equation}
+  s_\mathrm{c} \;=\; \frac{H\,C_\alpha}{1+e_0}\,
+  \log_{10}\!\frac{t_\mathrm{L}}{t_0(T)},
+  \qquad
+  t_0(T) = t_0(T_\mathrm{ref})\,
+  \exp\!\left[\frac{Q}{R}\left(\frac{1}{T}-\frac{1}{T_\mathrm{ref}}\right)\right],
+  \label{eq:sc_design}
+\end{equation}
+where $t_\mathrm{L}$ is the service life and $t_0$ is the time after loading at
+which the log-linear creep begins. In the tests at $-20\,^\circ$C ($T_\mathrm{ref}$)
+the creep is log-linear from about 10~min, which is taken as
+$t_0(T_\mathrm{ref})$; the temperature enters, as in the isotache law, only as a
+shift of $t_0$. For a loose layer ($e_0 \approx 0.8$) Equation~\eqref{eq:sc_design}
+gives 2.5~cm of settlement per metre of icy ground for every tenfold increase
+of time with $C_\alpha = 0.045$, and up to about 6~cm with the largest value
+measured on the reference mixture ($C_\alpha = 0.11$, F219). Over 20~years at
+$-20\,^\circ$C this is six decades of time, about 15~cm per metre.
+
+Equation~\eqref{eq:sc_design} also defines a temperature $T^\ast$ below which
+the creep cannot begin within the service life, $t_0(T^\ast) = t_\mathrm{L}$.
+Table~\ref{tab:Tstar} gives $T^\ast$ for the activation energy measured on a
+single sample (120--145~kJ/mol) and, as a conservative bound, for 50~kJ/mol,
+close to that of grain boundary sliding in ice, which could control the creep
+at low stress (Section~\ref{sec:framework}).
+
+\begin{table}[htbp]
+  \centering
+  \begin{tabular}{lccc}
+    \toprule
+    Service life & $Q = 50$~kJ/mol & $Q = 120$~kJ/mol & $Q = 145$~kJ/mol \\
+    \midrule
+    10 years & 163~K ($-110\,^\circ$C) & 206~K ($-68\,^\circ$C) & 213~K ($-61\,^\circ$C) \\
+    20 years & 160~K ($-113\,^\circ$C) & 204~K ($-70\,^\circ$C) & 211~K ($-62\,^\circ$C) \\
+    50 years & 156~K ($-117\,^\circ$C) & 201~K ($-72\,^\circ$C) & 208~K ($-65\,^\circ$C) \\
+    \bottomrule
+  \end{tabular}
+  \caption{Temperature $T^\ast$ below which the creep of the reference mixture
+  would not begin within the service life (Equation~\ref{eq:sc_design} with
+  $t_0 = 10$~min at $-20\,^\circ$C). The values extrapolate the activation
+  energy far below the range tested.}
+  \label{tab:Tstar}
+\end{table}
+
+The ground under a structure therefore falls into one of three regimes:
 \begin{itemize}
-    \item Icy regolith with as little as 10\% of ice by mass keeps compacting under constant load; foundations on it must be designed for settlement that continues over the service life. As an order of magnitude, a loose layer 1\,m thick under 0.2\,MPa at $-20\,^\circ$C would settle by about 2.5\,cm for every tenfold increase of time, an estimate that extrapolates the tests to lower stresses and longer times.
-    \item Temperature is the main control. At the 40--100\,K of the polar cold traps the creep is negligible, and the risk comes from structures that warm the ground. Keeping the ground cold, with thermal isolation and elevated or ventilated foundations, is the passive approach of terrestrial permafrost engineering and is favoured by the lunar environment.
-    \item Removing the ice by heating does not compact the ground: in vacuum the ice sublimates, leaving a loose regolith and redepositing vapour in the colder layers below. If a site must be treated, the ice is better extracted as a resource and the dry regolith compacted mechanically.
+  \item \emph{Natural cold ground} (below about 110~K): no creep within any
+    service life and stable ice. The foundation is designed as on a strong,
+    frictional or cemented material.
+  \item \emph{Warmed ground below $T^\ast$} (about 110--160~K, or up to about
+    200~K with the measured activation energy): creep is still negligible, but
+    the ice is no longer stable over long times, and in vacuum it slowly
+    sublimates and migrates towards colder ground (Section~\ref{sec:implications}).
+  \item \emph{Warmed ground above $T^\ast$}: the icy layer settles by creep
+    according to Equation~\eqref{eq:sc_design}, and a further warming of 10~K
+    multiplies the rate by 10--14, which is equivalent to 40--60\% more load.
 \end{itemize}
+Since the settlement grows with the logarithm of time, keeping the ground 10~K
+colder saves about one decade of time, that is about $H C_\alpha/(1+e_0)$ of
+settlement, while warming a cold foundation late in its life starts the creep
+almost from the beginning.
+
+\paragraph{Removing the ice does not stabilise the ground.}
+Thawing or extracting the ice causes a settlement of its own. In one-dimensional
+tests on a lunar simulant, the settlement after thawing became significant above
+about 5\% of water and reached 15--17\% of the layer thickness under only
+10~kPa when the ice coated or cemented the grains \cite{gong2024}. In vacuum the
+ice sublimates instead, leaving a loose regolith with a void ratio of about 2.6
+for the reference mixture (Section~\ref{sec:implications}). Creep and loss of ice are the two
+components of settlement that terrestrial permafrost engineering already
+combines for foundations on ice-rich ground \cite{andersland2004}; on ice-rich
+permafrost in Alaska the secondary creep follows a Glen-type law with stress
+exponents of 2.7--5.8, and the design is based on the deformation accumulated
+over the life of the structure rather than on strength \cite{wang2026}.
+
+\subsection{Proposed foundation concept}
+
+The results point to the \emph{passive} approach of permafrost engineering:
+keep the icy ground at the temperature it has, and let the structure tolerate
+the small settlement that remains. On the Moon this is easier than on Earth,
+because the surroundings are cold and the regolith is an excellent insulator.
+
+\paragraph{1. An insulating pad of dry, compacted regolith.}
+The structure rests on a pad of dry regolith, compacted mechanically, placed
+between it and the icy ground; where the dry surface layer is thick enough, it
+is the pad. Dry regolith in vacuum has a thermal conductivity of the order of
+$10^{-3}$--$10^{-2}$~W\,m$^{-1}$K$^{-1}$ \cite{carrier1991, hayne2017}. A steady-state
+estimate with two thermal resistances in series, the pad ($d/k_\mathrm{pad}$) and
+the icy half-space below a 10~m wide footprint ($\pi a/4k_\mathrm{ice}$, with
+$a = 5$~m), for a floor at 293~K and icy ground at 100~K far from the structure,
+gives the following temperatures at the top of the icy layer:
+\begin{itemize}
+  \item with a 1~m pad and $k_\mathrm{pad} = 0.005$~W\,m$^{-1}$K$^{-1}$, 104--132~K,
+    for a conductivity of the icy ground between 1 and 0.1~W\,m$^{-1}$K$^{-1}$;
+  \item with a 0.5~m pad and $k_\mathrm{pad} = 0.01$~W\,m$^{-1}$K$^{-1}$, up to 185~K;
+  \item with a 2~m pad, at most 132~K in all the cases considered.
+\end{itemize}
+A pad of 1--2~m therefore keeps the icy ground below $T^\ast$ even for the
+conservative activation energy, and in most cases close to the 110~K of ice
+stability. The heat flux through it is below 2~W/m$^2$. The pad also acts slowly:
+with a thermal diffusivity of about $5\times10^{-9}$~m$^2$/s, the heat needs
+about 7~years to cross 1~m of dry regolith, and about 27~years to cross 2~m.
+The conductivity of icy regolith is an assumption here and must be measured.
+The pad is the lunar counterpart of the non-frost-susceptible fill placed on
+terrestrial permafrost \cite{andersland2004}; it also spreads the load, so that
+the icy layer receives a lower and more uniform stress.
+
+\paragraph{2. An elevated structure with thermal breaks.}
+Legs or pads carry the structure above the ground, so that the floor radiates
+to the cold surroundings instead of heating the ground, and each support has a
+low-conductivity thermal break. Steel legs or piles in contact with a heated
+module are the thermal bridges to avoid: a support that warms the ground locally
+produces a differential settlement under that support alone. Where heat still
+reaches the ground, heat pipes connected to radiators can extract it, as the
+thermosyphons used on terrestrial permafrost do \cite{andersland2004}.
+
+\paragraph{3. Shallow foundations, adjustable supports.}
+Since the bearing capacity is high and the settlement is the design criterion,
+shallow footings or a mat on the insulating pad are preferred to piles driven
+into the icy layer. Piles would bring the load, and potentially heat, into the
+creeping material, and their response depends on the shear creep of the
+mixture, which the oedometric tests do not measure. Where some creep is
+expected, the supports are made adjustable (levelling jacks), so that the
+structure can be re-levelled over its life, and the settlement of each support
+is monitored. A slab of sintered regolith, designed as a plate on a Winkler
+foundation as proposed for landing pads \cite{mount2026}, is also compatible
+with this concept: on icy ground its modulus of subgrade reaction decreases with
+time, and Equation~\eqref{eq:sc_design} gives the rate at which it does. The
+heat of a rocket plume, by contrast, acts for minutes and penetrates only a
+few centimetres, so it does not cause creep of the ground below.
+
+\paragraph{4. No ice extraction under or near the foundations.}
+Ice is the resource that motivates construction at the poles, but extracting it
+under a structure is the worst option for the foundation, by thaw settlement
+\cite{gong2024} or by sublimation (Section~\ref{sec:implications}). Extraction areas should keep a
+distance from the foundations of at least the depth of the stressed zone
+(about twice the width of the footing) plus the extent of the heated zone of
+the extraction process; this distance is a proposal of this thesis, not a
+result. If a site under a foundation must be treated, the ice is better
+extracted as a resource first and the dry regolith compacted afterwards.
+
+\paragraph{5. Site selection.}
+Since the change from dry regolith to about 10\% of ice by mass already
+multiplies $C_\alpha$ by about thirty, maps of the ice content and of the depth of
+the icy layer are part of the geotechnical investigation of a site, together with
+the morphology of the ice, which controls the strength \cite{ricardo2026}.
+Sites where the icy layer is deep compared with the width of the foundation, or
+where the dry layer is at least as thick as the pad above, are preferred.
+
+\paragraph{6. Preloading.}
+In the isotache framework, a ground loaded above its service stress creeps more
+slowly by a factor $\mathrm{OCR}^{\,n}$ \cite{bjerrum1967}. With the measured
+apparent exponent ($n \approx 6.5$) an overconsolidation ratio of 2 delays the
+creep by about two decades of time; with the exponent of grain boundary sliding
+($n \approx 1.8$) only by half a decade. Preloading cannot be relied on until
+the stress exponent is measured at foundation stresses (Section~\ref{sec:future}).
+
+\subsection{Worked example}
+
+A habitat module 10~m wide rests on legs that apply 0.1--0.2~MPa on footings
+placed on the ground, with 3~m of regolith shielding (about 9~kPa) over the
+module. Below the footing there is 1~m of loose icy regolith ($e_0 \approx 0.8$,
+10--33\% of ice by mass). Over a service life of 20~years:
+\begin{itemize}
+  \item \emph{No pad, ground warmed by the structure to $-20\,^\circ$C:} six
+    decades of creep, about 15~cm of settlement with $C_\alpha = 0.045$ and up to
+    about 37~cm with $C_\alpha = 0.11$. A leg that warms the ground and one that
+    does not would differ by about this amount.
+  \item \emph{No pad, ground at $-50\,^\circ$C:} about 6~cm with $Q = 130$~kJ/mol,
+    and about 12~cm with $Q = 50$~kJ/mol.
+  \item \emph{1~m pad of dry regolith:} the icy layer stays at about 100--130~K,
+    below $T^\ast$ for all the activation energies considered, and its creep is
+    negligible. The settlement is that of the pad and of the immediate
+    compression of the ground on loading, controlled by $C_c$ and by the
+    compaction of the pad, which can be measured on site.
+\end{itemize}
+These numbers use the oedometric settlement of a layer and neglect the spreading
+of the load with depth and the lateral deformation of the ground, which the
+three-dimensional model of Section~\ref{subsec:evp3d} is meant to include once the friction
+angle, the cohesion and $K_0$ are measured.
+
+\subsection{Design sequence}
+
+The proposal can be summarised as a sequence of steps for a foundation on icy
+regolith:
+\begin{enumerate}
+  \item Investigate the site: thickness of the dry layer, depth, ice content and
+    morphology of the icy layer, and temperature profile.
+  \item Define the loads in lunar gravity and the allowable total and differential
+    settlements of the structure.
+  \item Check the bearing capacity with the strength of the dry regolith; it is
+    not expected to govern.
+  \item Compute the temperature field below the structure over its service life,
+    with the pad, the supports and any heat-rejection system.
+  \item If the icy ground stays below $T^\ast$, its creep can be neglected. If not,
+    compute the creep settlement with the isotache law (Equation~\ref{eq:sc_design},
+    or the elastic--viscoplastic model of Section~\ref{sec:implementation} with the temperature
+    field as input), and the settlement due to any loss of ice.
+  \item If the settlement exceeds the allowable values, increase the pad, add
+    heat extraction, move the structure or provide adjustable supports, and repeat
+    from step~4.
+\end{enumerate}
+
+\subsection{What must be verified}
+
+Every number in this section rests on extrapolations of the tests: to stresses
+an order of magnitude lower, to temperatures 50--150~K lower, and to times three
+or four decades longer (Section~\ref{sec:model_limits}). The thermal estimate rests on assumed
+conductivities of the pad and of the icy ground. The concept itself, keeping the
+ground cold and designing for settlement rather than strength, depends much less
+on these values: if the creep at low stress is faster than the tests suggest, the
+pad has to be thicker, not different. The tests that would turn the proposal
+into a design method are those listed in Section~\ref{sec:future}, above all creep tests at
+0.1--0.5~MPa, at lower temperatures and with evacuated pores, and measurements of
+the thermal conductivity of icy regolith.
 
 \section{Limitations}
 
@@ -51,6 +318,7 @@ The limitations of the results are discussed in Sections~\ref{sec:model_limits} 
 \end{itemize}
 
 \section{Future developments}
+\label{sec:future}
 \begin{itemize}
     \item \textbf{Lower stresses.} Tests at 0.1--0.5\,MPa, with a vessel of lower seal friction or a dead-weight loading frame, to measure the stress exponent in the range of foundations and to check whether grain boundary sliding takes over.
     \item \textbf{Stress steps at other ice contents.} The same stress-step test on mixtures with little ice ($w = 0.10$) and much ice ($\phi_i = 0.75$), to establish whether the high stress exponent is due to the regolith skeleton.
