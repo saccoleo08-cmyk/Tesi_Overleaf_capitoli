@@ -13,7 +13,7 @@ Folder & Files & Content \\
 \midrule
 \texttt{matlab\_evp} & \texttt{evp\_sim.m}, \texttt{run\_evp.m}, \texttt{params.json}, \texttt{F213.csv}--\texttt{F219.csv} & One-dimensional elastic--viscoplastic model (Equation~\eqref{eq:evp1d}), its calibrated parameters (Table~\ref{tab:evp1d}) and the load histories of the tests (Section~\ref{subsec:evp1d}) \\
 \texttt{matlab\_evp3d} & \texttt{evp3d\_point.m}, \texttt{run\_evp3d.m} & Three-dimensional Drucker--Prager/cap model with Perzyna-type viscoplasticity for a material point, oedometric and triaxial control; oedometric check and sensitivity to $c$, $\varphi$ and $K_0$ (Section~\ref{subsec:evp3d}) \\
-\texttt{matlab\_fe} & \texttt{fe\_oedo.m}, \texttt{run\_fe.m} & Axisymmetric finite element model of the sample with rigid piston, rough frits and wall friction (Section~\ref{subsec:fe_sample}) \\
+\texttt{matlab\_fe} & \texttt{fe\_oedo.m}, \texttt{run\_fe.m}, \texttt{mesh\_conv2.m} & Axisymmetric finite element model of the sample with rigid piston, rough frits and wall friction, and its mesh convergence (Section~\ref{subsec:fe_sample}) \\
 \texttt{abaqus\_cap} & \texttt{abqrun.py}, \texttt{abqstage.py}, \texttt{spec*.json}, \texttt{*.inp} & Python drivers that write, run and read single-element Abaqus analyses with the built-in cap creep: whole tests, and stage-wise analyses with equivalent age (Section~\ref{subsec:abaqus}) \\
 \bottomrule
 \end{tabularx}

@@ -374,15 +374,44 @@ The strength parameters, irrelevant for the tests of this work, control the resp
 
 In an ideal oedometer the stress is uniform and a material point is enough. In the vessel the sample is tall (height-to-diameter ratio of 1.6--1.8) and slides along the steel wall as it compacts, so that friction on the wall can carry part of the load. To estimate this effect, the model of Section~\ref{subsec:evp3d} was implemented in an axisymmetric finite element code written in MATLAB (Figure~\ref{fig:fe_friction}c).
 
-\paragraph{Model.} The sample of F213 is discretised with $6\times18$ four-node axisymmetric elements with $2\times2$ Gauss points, with a radius of 12.7\,mm and a height of 39.8\,mm at the start of the creep stage. The boundary conditions are:
+\paragraph{Model.} The sample of F213 is discretised with $12\times36$ four-node axisymmetric elements (radial $\times$ vertical, about $1.1\times1.1$\,mm) with $2\times2$ Gauss points, with a radius of 12.7\,mm and a height of 39.8\,mm at the start of the creep stage. The analysis covers the constant-load stage (3987\,min); the unloading is not simulated, since the wall friction would reverse. The boundary conditions are:
 \begin{itemize}
     \item a rigid piston on top: one common vertical displacement for all the top nodes, loaded by the measured oil pressure times the piston area;
     \item rough frits at the top and bottom: zero radial displacement, and zero vertical displacement at the bottom;
     \item a rigid side wall with Coulomb friction, $\tau = \mu\,\sigma_r$, opposing the downward sliding of the sample.
 \end{itemize}
-At each time step the viscoplastic strain increment is computed explicitly from the stress at the start of the step, and the displacements from an elastic solution with the viscoplastic increment as an initial strain, with an equilibrium correction (initial-strain method). The time step is adapted so that the viscoplastic strain increment does not exceed $2\times10^{-4}$; a simulation of F213 (66\,h) takes about 700 steps and 12\,s. The model starts at the beginning of the creep stage from a uniform state at the measured void ratio, so that the wall friction develops only during creep, and small strains are assumed.
+At each time step the viscoplastic strain increment is computed explicitly from the stress at the start of the step, and the displacements from an elastic solution with the viscoplastic increment as an initial strain, with an equilibrium correction (initial-strain method). The time step is adapted so that the viscoplastic strain increment does not exceed $2\times10^{-4}$; a simulation of F213 (66\,h) takes about 700 steps and about 1\,min. The model starts at the beginning of the creep stage from a uniform state at the measured void ratio, so that the wall friction develops only during creep, and small strains are assumed.
 
-\paragraph{Verification.} Without wall friction the finite element model gives a final void ratio of 0.3919, against 0.3921 for the material point and 0.3907 measured, with uniform stress and void ratio in the sample.
+\paragraph{Verification.} Without wall friction the finite element model gives a final void ratio of 0.391, equal to that of the material point and to the 0.391 measured, with uniform stress and void ratio in the sample.
+
+\paragraph{Mesh convergence.} Each case with wall friction was run with four meshes, from $3\times9$ to $24\times72$ elements (Table~\ref{tab:fe_mesh}). The mean void ratio is the same to the fourth decimal with all the meshes, and the vertical stress at mid-height to the third. The stress at the bottom, extrapolated from the two lowest rows of Gauss points, changes by less than 0.01 of the applied stress between $12\times36$ and $24\times72$ elements. The extreme values of the void ratio in the sample keep spreading as the mesh is refined, because they occur at the corner between the bottom frit and the wall, where the change of boundary condition concentrates the strain; they are indicative only. The mesh of $12\times36$ elements is used for the results.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$\mu$ & Elements & Mean $e$ & $\sigma_z$ bottom / applied & $\sigma_z$ mid-height / applied & Range of $e$ \\
+\midrule
+0.1 & $3\times9$ & 0.4056 & 0.813 & 0.897 & 0.387--0.424 \\
+    & $6\times18$ & 0.4056 & 0.808 & 0.897 & 0.383--0.428 \\
+    & $12\times36$ & 0.4056 & 0.805 & 0.897 & 0.379--0.432 \\
+    & $24\times72$ & 0.4056 & 0.804 & 0.897 & 0.376--0.435 \\
+\midrule
+0.2 & $3\times9$ & 0.4196 & 0.660 & 0.805 & 0.383--0.456 \\
+    & $6\times18$ & 0.4196 & 0.652 & 0.804 & 0.375--0.464 \\
+    & $12\times36$ & 0.4196 & 0.647 & 0.804 & 0.368--0.471 \\
+    & $24\times72$ & 0.4196 & 0.645 & 0.804 & 0.361--0.477 \\
+\midrule
+0.3 & $3\times9$ & 0.4334 & 0.535 & 0.722 & 0.379--0.486 \\
+    & $6\times18$ & 0.4334 & 0.523 & 0.722 & 0.367--0.496 \\
+    & $12\times36$ & 0.4334 & 0.518 & 0.721 & 0.357--0.505 \\
+    & $24\times72$ & 0.4334 & 0.515 & 0.721 & 0.347--0.512 \\
+\bottomrule
+\end{tabular}
+\caption{Mesh convergence of the finite element model of F213 at the end of the constant-load stage (applied stress 1.93\,MPa).}
+\label{tab:fe_mesh}
+\end{table}
 
 \paragraph{Effect of wall friction.} Table~\ref{tab:fe_friction} and Figure~\ref{fig:fe_friction} give the results for friction coefficients of 0.1--0.3. The wall is greased, for which $\mu = 0.05$--0.10 is expected (Section~\ref{sec:wall_friction}); the higher values represent a grease that has stiffened at low temperature or has been squeezed out.
 
@@ -393,26 +422,26 @@ At each time step the viscoplastic strain increment is computed explicitly from 
 \toprule
 $\mu$ & Final mean $e$ & $\sigma_z$ at the bottom / applied & Range of $e$ in the sample \\
 \midrule
-0 & 0.392 & 1.00 & uniform \\
-0.1 & 0.406 & 0.77 & 0.383--0.429 \\
-0.2 & 0.420 & 0.73 & 0.375--0.464 \\
-0.3 & 0.434 & 0.42 & 0.368--0.497 \\
+0 & 0.391 & 1.00 & uniform \\
+0.1 & 0.406 & 0.80 & 0.379--0.432 \\
+0.2 & 0.420 & 0.65 & 0.368--0.471 \\
+0.3 & 0.433 & 0.52 & 0.357--0.505 \\
 \midrule
 Test F213 & 0.391 & -- & -- \\
 \bottomrule
 \end{tabular}
-\caption{Finite element simulation of F213 with wall friction (parameters of Table~\ref{tab:evp1d}, $K_0 = 0.35$). The stresses are those at the end of the record.}
+\caption{Finite element simulation of F213 with wall friction (parameters of Table~\ref{tab:evp1d}, $K_0 = 0.35$), $12\times36$ elements, at the end of the constant-load stage.}
 \label{tab:fe_friction}
 \end{table}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{Images/fig_fe_wall_friction.png}
-    \caption{Finite element model of the sample of F213. (a) Mean void ratio from the piston displacement for wall friction coefficients $\mu = 0$--0.3, against the test. (b) Vertical stress, averaged over the radius, divided by the applied stress, along the height of the sample at the end of the record. (c) Void ratio at the Gauss points at the end of the record, $\mu = 0.2$.}
+    \caption{Finite element model of the sample of F213. (a) Mean void ratio from the piston displacement for wall friction coefficients $\mu = 0$--0.3, against the test. (b) Vertical stress, averaged over the radius, divided by the applied stress, along the height of the sample at the end of the constant-load stage; the grey symbols are the results for $\mu = 0.2$ with the coarser and finer meshes of Table~\ref{tab:fe_mesh}. (c) Void ratio at the Gauss points at the same time, $\mu = 0.2$. Mesh of $12\times36$ elements.}
     \label{fig:fe_friction}
 \end{figure}
 
-With $\mu = 0.1$, the upper value for a greased wall, the wall carries about a fifth of the load at the bottom of the sample and the mean compaction is smaller by 0.014 in void ratio; with $\mu = 0.2$ the reduction is about a quarter of the load and 0.03 in void ratio. In both cases the sample becomes denser at the top near the wall and looser at the bottom. Two consequences follow. First, the parameters of Table~\ref{tab:evp1d}, obtained assuming a uniform stress, are apparent parameters: if the wall friction is significant the material creeps more than they indicate, and a recalibration with the finite element model would need the value of $\mu$. Second, the wall friction reduces the stress most at the lowest loads, in the same direction as the seal friction (Section~\ref{subsec:uncertainty}). It can be reduced with shorter samples (height-to-diameter ratio of about 0.5, as in standard oedometers) or a lubricant that stays soft at low temperature, and estimated from the profile of density measured by slicing a sample after the test.
+With $\mu = 0.1$, the upper value for a greased wall, the wall carries about a fifth of the load at the bottom of the sample and the mean compaction is smaller by 0.014 in void ratio; with $\mu = 0.2$ it carries about a third of the load and the compaction is smaller by 0.03. In both cases the sample becomes denser at the top near the wall and looser at the bottom. Two consequences follow. First, the parameters of Table~\ref{tab:evp1d}, obtained assuming a uniform stress, are apparent parameters: if the wall friction is significant the material creeps more than they indicate, and a recalibration with the finite element model would need the value of $\mu$. Second, the wall friction reduces the stress most at the lowest loads, in the same direction as the seal friction (Section~\ref{subsec:uncertainty}). It can be reduced with shorter samples (height-to-diameter ratio of about 0.5, as in standard oedometers) or a lubricant that stays soft at low temperature, and estimated from the profile of density measured by slicing a sample after the test.
 
 \subsection{Implementation in a commercial code}
 \label{subsec:abaqus}
@@ -480,7 +509,7 @@ Pore fluid & air at atmospheric pressure \\
     \item \textbf{Temperature.} The lunar polar regolith is at 40--100\,K. The activation energy measured between $-30$ and $-10\,^\circ$C, and its increase towards the melting point, cannot be extrapolated with confidence over more than 150\,K; at these temperatures the creep is in any case negligible, and the law is needed only where a structure warms the ground.
     \item \textbf{Time.} The tests last at most a week, while a structure is designed for years. Extrapolating the log-linear creep over three or four decades of time assumes that no new mechanism (pore close-off, gas back-pressure, change of $C_\alpha$) appears.
     \item \textbf{State of stress.} The radial stress is not measured: $K_0$, the friction angle and the cohesion come from the literature, and they control the response of the three-dimensional model as soon as the load has a deviatoric part (Section~\ref{subsec:evp3d}).
-    \item \textbf{Wall friction.} The parameters assume a uniform stress in the sample. The finite element model shows that a wall friction coefficient of 0.1, the upper value for a greased wall, would reduce the stress at the bottom of the sample by about a fifth and the mean compaction by 0.014 in void ratio, and twice as much with $\mu = 0.2$ (Section~\ref{subsec:fe_sample}); the parameters are therefore apparent values until the wall friction is measured.
+    \item \textbf{Wall friction.} The parameters assume a uniform stress in the sample. The finite element model shows that a wall friction coefficient of 0.1, the upper value for a greased wall, would reduce the stress at the bottom of the sample by about a fifth and the mean compaction by 0.014 in void ratio, and about twice as much with $\mu = 0.2$ (Section~\ref{subsec:fe_sample}); the parameters are therefore apparent values until the wall friction is measured.
     \item \textbf{Sample and material.} The scatter between samples of the same mixture is large; one simulant and one form of ice (sieved grains mixed with the regolith) are tested, while ice in the lunar regolith may coat or cement the grains; the pores contain air instead of vacuum.
     \item \textbf{Measurement.} The temperature of the sample is not recorded; the scale of the displacement measurement varies from test to test and is controlled by the measured heights.
 \end{itemize}
